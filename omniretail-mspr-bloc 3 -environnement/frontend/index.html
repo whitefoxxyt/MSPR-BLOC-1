@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omniretail Connect — MSPR Bloc 3</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:1050px;margin:32px auto;padding:0 20px;color:#18324A}h1{margin-bottom:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}.card{border:1px solid #d8e0e5;border-radius:8px;padding:16px;background:#fff}button,input{padding:8px;margin:4px 0}button{cursor:pointer}pre{background:#F4F6F8;padding:12px;min-height:55px;white-space:pre-wrap;overflow:auto}.muted{color:#455A64;font-size:.9rem}</style></head>
+<body>
+<h1>Omniretail Connect</h1><p class="muted">Interface minimale de démonstration — MSPR Bloc 3. Elle matérialise le parcours ; son design n'est pas évalué.</p>
+<div class="grid">
+<section class="card"><h2>Produits</h2><button onclick="products()">Lister les produits</button><pre id="productsOut">Prêt.</pre></section>
+<section class="card"><h2>Stock</h2><input id="sku" value="OC-88421"><button onclick="stock()">Consulter</button><pre id="stockOut">Prêt.</pre></section>
+<section class="card"><h2>Créer une commande</h2><input id="customer" value="C-1001"><br><input id="orderSku" value="OC-88421"><br><input id="qty" type="number" min="1" value="1"><br><button onclick="createOrder()">Créer</button><pre id="createOut">Prêt.</pre></section>
+<section class="card"><h2>Consulter une commande</h2><input id="orderId" value="O-260801-001"><button onclick="getOrder()">Consulter</button><pre id="orderOut">Prêt.</pre></section>
+</div>
+<script>
+const API='http://localhost:8000';
+async function call(url,options){try{const r=await fetch(API+url,options);const data=await r.json();return {http:r.status,data}}catch(e){return {error:String(e)}}}
+async function products(){document.getElementById('productsOut').textContent=JSON.stringify(await call('/products'),null,2)}
+async function stock(){document.getElementById('stockOut').textContent=JSON.stringify(await call('/stocks/'+encodeURIComponent(document.getElementById('sku').value)),null,2)}
+async function createOrder(){let body={customer_id:document.getElementById('customer').value,sku:document.getElementById('orderSku').value,quantity:Number(document.getElementById('qty').value)};let r=await call('/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});document.getElementById('createOut').textContent=JSON.stringify(r,null,2);if(r.data&&r.data.order_id)document.getElementById('orderId').value=r.data.order_id}
+async function getOrder(){document.getElementById('orderOut').textContent=JSON.stringify(await call('/orders/'+encodeURIComponent(document.getElementById('orderId').value)),null,2)}
+</script></body></html>
