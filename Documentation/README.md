@@ -15,6 +15,8 @@
 | 6 | [06_Jeu_de_donnees_A8.md](06_Jeu_de_donnees_A8.md) | Lots 2 et 5 surtout | Le classeur Excel, premier profilage, anomalies détectées |
 | 7 | [07_Decoupage_equipe_et_planning.md](07_Decoupage_equipe_et_planning.md) | **Tout le monde** | La répartition en 5 lots, les dépendances, le planning sur 17 h |
 | 8 | [08_Referentiels_outils_glossaire.md](08_Referentiels_outils_glossaire.md) | Selon besoin | Référentiels mobilisables, outils open source, vocabulaire |
+| 9 | [09_Decoupage_par_etape.md](09_Decoupage_par_etape.md) | **Tout le monde** | Alternative au fichier 07 : chaque étape découpée en 5, chacun contribue à chaque livrable |
+| 10 | [10_Travaux_5.1_Diagnostic.md](10_Travaux_5.1_Diagnostic.md) | **Tout le monde** | Travaux 5.1 : couches d'analyse, choix du périmètre, répartition entre les 5 membres |
 
 ## Le sujet en 30 secondes
 
